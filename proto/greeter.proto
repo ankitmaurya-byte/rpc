@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package greeter.v1;
+
+option go_package = "github.com/example/rpc-demo/gen/greeter/v1;greeterv1";
+
+service Greeter {
+  // Unary: one req, one resp.
+  rpc SayHello(HelloRequest) returns (HelloReply) {}
+  // Server streaming: many replies for one req.
+  rpc SayHelloStream(HelloRequest) returns (stream HelloReply) {}
+}
+
+message HelloRequest {
+  string name = 1;
+  int32  count = 2; // used by streaming
+}
+
+message HelloReply {
+  string message = 1;
+  int64  ts_unix_ns = 2;
+}
